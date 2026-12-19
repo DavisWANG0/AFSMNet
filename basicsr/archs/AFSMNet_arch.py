@@ -82,8 +82,11 @@ class SAFM(nn.Module):
     def forward(self, x): 
         B, C, H, W = x.shape
 
-        score = self.sca(x)
-
+        score = self.sca(x.detach())
+        
+        if self.training:
+            x = x + x.detach() * (score - score.detach())
+            
         _, sorted_indices = torch.sort(score.squeeze(-1).squeeze(-1), dim=1, descending=True)
         x_reordered = torch.gather(x, dim=1, index=sorted_indices.unsqueeze(-1).unsqueeze(-1).expand(-1, -1, H, W))
 
