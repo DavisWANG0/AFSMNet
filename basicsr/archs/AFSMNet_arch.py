@@ -99,7 +99,7 @@ class SAFM(nn.Module):
         x = torch.cat([x_1, x_2, x_3], dim=1)
 
         original_order = torch.argsort(sorted_indices, dim=1)
-        x = torch.gather(x_reordered, dim=1, index=original_order.unsqueeze(-1).unsqueeze(-1).expand(-1, -1, H, W))
+        x = torch.gather(x, dim=1, index=original_order.unsqueeze(-1).unsqueeze(-1).expand(-1, -1, H, W))
 
         return self.refine(x)
 
